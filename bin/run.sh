@@ -24,7 +24,6 @@ fi
 slug="$1"
 solution_dir=$(realpath "${2%/}")
 output_dir=$(realpath "${3%/}")
-results_file="${output_dir}/results.json"
 bin_dir=$(realpath "${0%/*}")
 parser_dir="${bin_dir}/../parser"
 
