@@ -32,11 +32,14 @@ RUN apt-get update \
     done \
     && ldconfig \
     # Fetch pre-built release and install it
-    && wget --quiet --output-document arturo.zip https://arturo-lang.io/files/arturo-0.10.0-linux-amd64.zip \
+    && wget --quiet --output-document arturo.zip https://arturo-lang.io/files/arturo-0.11.0-linux-amd64.zip \
     && unzip -d /usr/local/bin arturo.zip arturo \
     && rm arturo.zip \
     # Install unitt test framework
     && arturo --package install unitt 3.0.0 \
+    # Temporary compatibility fix for unitt 3.x symbol overrides 
+    && sed -i 's@^import \./{runner/details}!$@import.force ./{runner/details}!@' \
+        /root/.arturo/packages/cache/unitt/3.0.0/src/script.art \
     && python3 -m pip install --break-system-packages --no-cache-dir -r requirements.txt \
     # Clean up
     && apt-get purge --auto-remove -y ca-certificates gcc libc6-dev unzip wget \
