@@ -13,10 +13,7 @@ RUN apt-get update \
     python3 \
     python3-pip \
     && unzip -d /usr/local/bin arturo.zip arturo \
-    && arturo --package install unitt 3.0.0 \
-    # Temporary compatibility fix for unitt 3.x symbol overrides 
-    && sed -i 's@^import \./{runner/details}!$@import.force ./{runner/details}!@' \
-        /root/.arturo/packages/cache/unitt/3.0.0/src/script.art \
+    && arturo --package install unitt 4.0.0 \
     && python3 -m pip install --break-system-packages --no-cache-dir -r requirements.txt \
     # Clean up
     && apt-get purge --auto-remove -y unzip \
