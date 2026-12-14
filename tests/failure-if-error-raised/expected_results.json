@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "this will pass",
+      "status": "pass",
+      "test_code": "[\n    expects\n    .be: 'one?\n    @\n    [\n        myGet\n        [\n            1\n            2\n        ]\n        0\n    ]\n]"
+    },
+    {
+      "name": "this will not pass",
+      "status": "error",
+      "test_code": "[\n    expects\n    @\n    [\n        myGet\n        [\n            1\n            2\n        ]\n        neg\n        1\n    ]\n]",
+      "message": "Index out of bounds:\n                -1\n\n            For value:\n                [ :block\n                    1 :integer\n                    2 :integer\n                ]"
+    }
+  ]
+}
