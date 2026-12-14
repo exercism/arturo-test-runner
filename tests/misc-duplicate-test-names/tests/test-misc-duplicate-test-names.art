@@ -1,0 +1,11 @@
+import.version:4.0.0 {unitt}!
+
+describe "Duplicate names" [
+    it "same name" [
+        expects.be:'true? @[true]
+    ]
+
+    it "same name" [
+        expects.be:'true? @[false]
+    ]
+]
