@@ -1,0 +1,15 @@
+import.version:4.0.0 {unitt}!
+
+describe "Shared task ID" [
+    it.tags:"task:1" "first test for the task" [
+        expects.be:'true? @[true]
+    ]
+
+    it.tags:"task:1" "second test for the task" [
+        expects.be:'true? @[true]
+    ]
+
+    it.tags:"task:2" "test for another task" [
+        expects.be:'true? @[true]
+    ]
+]
