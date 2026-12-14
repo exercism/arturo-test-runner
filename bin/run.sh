@@ -24,8 +24,6 @@ fi
 slug="$1"
 solution_dir=$(realpath "${2%/}")
 output_dir=$(realpath "${3%/}")
-bin_dir=$(realpath "${0%/*}")
-parser_dir="${bin_dir}/../parser"
 
 mkdir -p "${output_dir}"
 
@@ -42,11 +40,6 @@ if ! cp -r "${solution_dir}/." "${tmp_dir}"; then
     exit 1
 fi
 
-if ! cp "${parser_dir}/"*.py "${tmp_dir}/"; then
-    jq -n '{version: 2, status: "error", message: "The test runner failed to copy its internal parser files. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
-    exit 1
-fi
-
 if ! cd "${tmp_dir}"; then
     jq -n '{version: 2, status: "error", message: "The test runner failed to change to the temporary directory. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
     exit 1
@@ -55,11 +48,8 @@ fi
 test_file="tests/test-${slug}.art"
 perl -i -pe 's/(test|it)\K.skip//g' "${test_file}"
 
-test_output=$(arturo tester.art 2>&1)
-test_filename=$(basename "${test_file}")
-result_art_file=".unitt/tests/${test_filename}"
+arturo tester.art
 
-python3 parser.py "${test_file}" "${result_art_file}" "${test_output}"
 
 if [ ! -f results.json ]; then
     jq -n '{version: 2, status: "error", message: "Critical error: The test runner failed to generate your results. Please open a thread on the Exercism forums and let us know.", tests: []}' > results.json
