@@ -21,38 +21,25 @@ if [ -z "$1" ] || [ -z "$2" ] || [ -z "$3" ]; then
     exit 1
 fi
 
-slug="$1"
-solution_dir=$(realpath "${2%/}")
-output_dir=$(realpath "${3%/}")
+mkdir -p "$3"
+echo "${1}: testing..."
 
-mkdir -p "${output_dir}"
-
-echo "${slug}: testing..."
-
-if ! tmp_dir=$(mktemp -d -t "exercism-verify-${slug}-XXXXX"); then
-    jq -n '{version: 2, status: "error", message: "The test runner failed to create the temporary directory for your test run. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
-    exit 1
-fi
-
-trap 'rm -rf "$tmp_dir"' EXIT
-if ! cp -r "${solution_dir}/." "${tmp_dir}"; then
-    jq -n '{version: 2, status: "error", message: "The test runner failed to copy your solution files. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
-    exit 1
-fi
-
-if ! cd "${tmp_dir}"; then
-    jq -n '{version: 2, status: "error", message: "The test runner failed to change to the temporary directory. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
-    exit 1
-fi
-
-test_file="tests/test-${slug}.art"
-perl -i -pe 's/(test|it)\K.skip//g' "${test_file}"
-
-arturo tester.art
+"${HOME}/.arturo/packages/bin/artcism" "$@"
+results_file="${3%/}/results.json"
+temp_results_file="${results_file}.tmp"
+trap 'rm -f "${temp_results_file}"' EXIT
 
 
 if [ ! -f results.json ]; then
-    jq -n '{version: 2, status: "error", message: "Critical error: The test runner failed to generate your results. Please open a thread on the Exercism forums and let us know.", tests: []}' > results.json
+    # Temporary workaround for Artcism 1.0.0 not trimming whitespace in the message field
+    jq '(.message, .tests[]?.message | select(type == "string")) |= trim' "${results_file}" > "${temp_results_file}"
+    mv "${temp_results_file}" "${results_file}"
+    exit 0
 fi
 
-cp results.json "${output_dir}/"
+jq -n '{
+    version: 3,
+    status: "error",
+    message: "The test runner failed to generate your results. Please open a thread on the Exercism forums.",
+    tests: []
+}' > "${results_file}"
