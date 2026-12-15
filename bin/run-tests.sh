@@ -11,6 +11,8 @@
 # Example:
 # ./bin/run-tests.sh
 
+exit_code=0
+
 for test_dir in tests/*; do
     test_dir_name=$(basename "${test_dir}")
     test_dir_path=$(realpath "${test_dir}")
@@ -22,8 +24,8 @@ for test_dir in tests/*; do
     echo "${test_dir_name}: comparing ${file} to ${expected_file}"
 
     if ! diff "${test_dir_path}/${file}" "${test_dir_path}/${expected_file}"; then
-        exit 1
+        exit_code=1
     fi
 done
 
-exit 0
+exit ${exit_code}
