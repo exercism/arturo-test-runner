@@ -24,22 +24,21 @@ fi
 mkdir -p "$3"
 echo "${1}: testing..."
 
-"${HOME}/.arturo/packages/bin/artcism" "$@"
-results_file="${3%/}/results.json"
-temp_results_file="${results_file}.tmp"
-trap 'rm -f "${temp_results_file}"' EXIT
+temp_dir=$(mktemp -d)
+trap 'rm -rf "${temp_dir}"' EXIT
 
+"${HOME}/.arturo/packages/bin/artcism" "$1" "$2" "${temp_dir}"
 
-if [ ! -f results.json ]; then
+if [ -f "${temp_dir}/results.json" ]; then
     # Temporary workaround for Artcism 1.0.0 not trimming whitespace in the message field
-    jq '(.message, .tests[]?.message | select(type == "string")) |= trim' "${results_file}" > "${temp_results_file}"
-    mv "${temp_results_file}" "${results_file}"
-    exit 0
+    jq '(.message, .tests[]?.message | select(type == "string")) |= trim' "${temp_dir}/results.json" > "${temp_dir}/final-results.json" || exit 1
+else
+    jq -n '{
+        version: 3,
+        status: "error",
+        message: "The test runner failed to generate your results. Please open a thread on the Exercism forums.",
+        tests: []
+    }' > "${temp_dir}/final-results.json" || exit 1
 fi
 
-jq -n '{
-    version: 3,
-    status: "error",
-    message: "The test runner failed to generate your results. Please open a thread on the Exercism forums.",
-    tests: []
-}' > "${results_file}"
+cp "${temp_dir}/final-results.json" "${3%/}/results.json"
