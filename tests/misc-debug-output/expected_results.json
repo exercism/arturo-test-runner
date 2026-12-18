@@ -1,0 +1,18 @@
+{
+  "version": 3,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "captures debug",
+      "status": "pass",
+      "test_code": "[\n    actual: debug\n    \"hello\"\n    expects\n    .be: 'equal?\n    @\n    [\n        \"hello\"\n        actual\n    ]\n]",
+      "output": "\"hello\" :string\n"
+    },
+    {
+      "name": "limits debug output",
+      "status": "pass",
+      "test_code": "[\n    actual: debug\n    repeat\n    \"x\"\n    600\n    expects\n    .be: 'equal?\n    @\n    [\n        600\n        size\n        actual\n    ]\n]",
+      "output": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nOutput was truncated. Please limit to 500 chars"
+    }
+  ]
+}

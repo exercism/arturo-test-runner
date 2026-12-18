@@ -1,0 +1,15 @@
+import.version:4.0.0 {unitt}!
+
+describe "Task ID reporting order" [
+    it.tags:"task:1" "first declared test" [
+        expects.be:'true? @[true]
+    ]
+
+    it.tags:"task:2" "second declared test" [
+        expects.be:'true? @[true]
+    ]
+
+    it.tags:"task:1" "third declared test" [
+        expects.be:'true? @[true]
+    ]
+]

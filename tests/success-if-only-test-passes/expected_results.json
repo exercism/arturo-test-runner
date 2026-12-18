@@ -1,12 +1,11 @@
 {
-  "version": 2,
+  "version": 3,
   "status": "pass",
   "tests": [
     {
       "name": "hello returns 'Hello, World'",
-      "test_code": "expects.be:'equal? @[\"Hello, World!\" hello]",
       "status": "pass",
-      "message": null
+      "test_code": "[\n    expects\n    .be: 'equal?\n    @\n    [\n        \"Hello, World!\"\n        hello\n    ]\n]"
     }
   ]
 }

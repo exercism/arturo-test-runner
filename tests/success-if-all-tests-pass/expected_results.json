@@ -1,18 +1,16 @@
 {
-  "version": 2,
+  "version": 3,
   "status": "pass",
   "tests": [
     {
       "name": "a year not divisible by 4 is a common year",
-      "test_code": "expects.be:'false? @[isLeap? 2015]",
       "status": "pass",
-      "message": null
+      "test_code": "[\n    expects\n    .be: 'false?\n    @\n    [\n        isLeap?\n        2015\n    ]\n]"
     },
     {
       "name": "a year divisible by 2 and not divisible by 4 is a common year",
-      "test_code": "expects.be:'false? @[isLeap? 1970]",
       "status": "pass",
-      "message": null
+      "test_code": "[\n    expects\n    .be: 'false?\n    @\n    [\n        isLeap?\n        1970\n    ]\n]"
     }
   ]
 }

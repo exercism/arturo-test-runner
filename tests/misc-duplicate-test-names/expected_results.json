@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "same name",
+      "status": "pass",
+      "test_code": "[\n    expects\n    .be: 'true?\n    @\n    [\n        true\n    ]\n]"
+    },
+    {
+      "name": "same name",
+      "status": "fail",
+      "test_code": "[\n    expects\n    .be: 'true?\n    @\n    [\n        false\n    ]\n]",
+      "message": "true? false"
+    }
+  ]
+}
