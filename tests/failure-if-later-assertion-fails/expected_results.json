@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "reports a later failure",
+      "status": "fail",
+      "test_code": "[\n    expects\n    .be: 'true?\n    @\n    [\n        true\n    ]\n    expects\n    .be: 'false?\n    @\n    [\n        true\n    ]\n]",
+      "message": "false? true"
+    }
+  ]
+}

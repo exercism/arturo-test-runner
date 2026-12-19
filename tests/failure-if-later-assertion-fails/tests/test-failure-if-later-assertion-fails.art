@@ -1,0 +1,8 @@
+import.version:4.0.0 {unitt}!
+
+describe "Multiple assertions" [
+    it "reports a later failure" [
+        expects.be:'true? @[true]
+        expects.be:'false? @[true]
+    ]
+]

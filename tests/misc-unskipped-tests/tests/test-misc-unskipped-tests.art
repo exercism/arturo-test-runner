@@ -1,12 +1,12 @@
-import.version:3.0.0 {unitt}! 
-import {src/failure-if-all-tests-fail}!
+import.version:4.0.0 {unitt}! 
+import {src/misc-unskipped-tests}!
 
-describe "Failure If All Tests Fail" [
-    it "this should fail" [
+describe "Misc Unskipped Tests" [
+    it.skip "this skipped test should fail" [
         expects.be:'true? @[returnsFalse]
     ]
 
-    it "this should fail too" [
+    it.skip "this skipped test should fail too" [
         expects.be:'false? @[returnsTrue]
     ]
 ]

@@ -21,49 +21,24 @@ if [ -z "$1" ] || [ -z "$2" ] || [ -z "$3" ]; then
     exit 1
 fi
 
-slug="$1"
-solution_dir=$(realpath "${2%/}")
-output_dir=$(realpath "${3%/}")
-results_file="${output_dir}/results.json"
-bin_dir=$(realpath "${0%/*}")
-parser_dir="${bin_dir}/../parser"
+mkdir -p "$3"
+echo "${1}: testing..."
 
-mkdir -p "${output_dir}"
+temp_dir=$(mktemp -d)
+trap 'rm -rf "${temp_dir}"' EXIT
 
-echo "${slug}: testing..."
+"${HOME}/.arturo/packages/bin/artcism" "$1" "$2" "${temp_dir}"
 
-if ! tmp_dir=$(mktemp -d -t "exercism-verify-${slug}-XXXXX"); then
-    jq -n '{version: 2, status: "error", message: "The test runner failed to create the temporary directory for your test run. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
-    exit 1
+if [ -f "${temp_dir}/results.json" ]; then
+    # Temporary workaround for Artcism 1.0.0 not trimming whitespace in the message field
+    jq '(.message, .tests[]?.message | select(type == "string")) |= trim' "${temp_dir}/results.json" > "${temp_dir}/final-results.json" || exit 1
+else
+    jq -n '{
+        version: 3,
+        status: "error",
+        message: "The test runner failed to generate your results. Please open a thread on the Exercism forums.",
+        tests: []
+    }' > "${temp_dir}/final-results.json" || exit 1
 fi
 
-trap 'rm -rf "$tmp_dir"' EXIT
-if ! cp -r "${solution_dir}/." "${tmp_dir}"; then
-    jq -n '{version: 2, status: "error", message: "The test runner failed to copy your solution files. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
-    exit 1
-fi
-
-if ! cp "${parser_dir}/"*.py "${tmp_dir}/"; then
-    jq -n '{version: 2, status: "error", message: "The test runner failed to copy its internal parser files. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
-    exit 1
-fi
-
-if ! cd "${tmp_dir}"; then
-    jq -n '{version: 2, status: "error", message: "The test runner failed to change to the temporary directory. Please open a thread on the Exercism forums.", tests: []}' > "${output_dir}/results.json"
-    exit 1
-fi
-
-test_file="tests/test-${slug}.art"
-perl -i -pe 's/(test|it)\K.skip//g' "${test_file}"
-
-test_output=$(arturo tester.art 2>&1)
-test_filename=$(basename "${test_file}")
-result_art_file=".unitt/tests/${test_filename}"
-
-python3 parser.py "${test_file}" "${result_art_file}" "${test_output}"
-
-if [ ! -f results.json ]; then
-    jq -n '{version: 2, status: "error", message: "Critical error: The test runner failed to generate your results. Please open a thread on the Exercism forums and let us know.", tests: []}' > results.json
-fi
-
-cp results.json "${output_dir}/"
+cp "${temp_dir}/final-results.json" "${3%/}/results.json"

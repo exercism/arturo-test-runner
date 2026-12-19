@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "This test should pass",
+      "status": "pass",
+      "test_code": "[\n    expects\n    .be: 'equal?\n    @\n    [\n        3\n        shouldNotPanic\n    ]\n]"
+    },
+    {
+      "name": "This test should fail",
+      "status": "error",
+      "test_code": "[\n    expects\n    shouldPanic\n]",
+      "message": "This function is in fact panicking"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+import.version:4.0.0 {unitt}!
+
+describe "Debug output" [
+    it "captures debug" [
+        actual: debug "hello"
+        expects.be:'equal? @["hello" actual]
+    ]
+
+    it "limits debug output" [
+        actual: debug repeat "x" 600
+        expects.be:'equal? @[600 size actual]
+    ]
+]

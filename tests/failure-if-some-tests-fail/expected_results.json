@@ -1,18 +1,17 @@
 {
-  "version": 2,
+  "version": 3,
   "status": "fail",
   "tests": [
     {
       "name": "this should pass",
-      "test_code": "expects.be:'true? @[returnsTrue]",
       "status": "pass",
-      "message": null
+      "test_code": "[\n    expects\n    .be: 'true?\n    @\n    [\n        returnsTrue\n    ]\n]"
     },
     {
       "name": "this should fail",
-      "test_code": "expects.be:'false? @[returnsTrue]",
       "status": "fail",
-      "message": "expects.be:'false? @[true]"
+      "test_code": "[\n    expects\n    .be: 'false?\n    @\n    [\n        returnsTrue\n    ]\n]",
+      "message": "false? true"
     }
   ]
 }
