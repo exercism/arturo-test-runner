@@ -2,7 +2,7 @@ FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da0
 
 WORKDIR /opt/test-runner
 
-ADD https://arturo-lang.io/files/arturo-0.11.0-linux-amd64.zip arturo.zip
+ADD https://github.com/arturo-lang/arturo/releases/download/v0.11.0/arturo-0.11.0-linux-amd64.zip arturo.zip
 
 RUN apt-get update \
     # Install required build and runtime dependencies
